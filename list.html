@@ -1,0 +1,37 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User List</title>
+</head>
+<body>
+
+<h2>Registered Users</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+    <tbody id="result"></tbody>
+</table>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+let output = "";
+
+users.forEach(function(u){
+    output += `
+    <tr>
+        <td>${u.name}</td>
+        <td>${u.email}</td>
+    </tr>
+    `;
+});
+
+document.getElementById("result").innerHTML = output;
+</script>
+
+</body>
+</html>
